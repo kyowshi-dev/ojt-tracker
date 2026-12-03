@@ -1,24 +1,33 @@
 import { cn } from './cn'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'accent'
+export type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'ghost'
+  | 'danger'
+  | 'dangerSoft'
+  | 'accent'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'bg-primary text-on-primary hover:bg-primary-hover border border-transparent',
+    'border border-primary bg-primary text-on-primary hover:-translate-y-px hover:bg-primary-hover hover:shadow-[0_4px_12px_rgba(74,124,89,0.3)]',
   secondary:
-    'bg-surface text-fg border border-line-strong hover:bg-surface-2',
-  ghost: 'bg-transparent text-fg border border-transparent hover:bg-surface-2',
+    'border border-line-strong bg-surface text-fg hover:bg-surface-2',
+  ghost:
+    'border border-transparent bg-transparent text-fg hover:bg-surface-2',
   danger:
-    'bg-danger text-on-danger hover:bg-danger-hover border border-transparent',
+    'border border-danger bg-danger text-on-danger hover:bg-danger-hover',
+  dangerSoft:
+    'border border-danger/30 bg-danger-soft text-danger hover:bg-danger hover:text-on-danger',
   accent:
-    'bg-accent text-on-accent hover:bg-accent-hover border border-transparent',
+    'border border-accent/30 bg-accent-soft text-accent-ink hover:bg-accent hover:text-on-accent',
 }
 
 const sizes: Record<ButtonSize, string> = {
-  sm: 'min-h-9 px-3 text-sm gap-1.5',
-  md: 'min-h-11 px-4 text-sm gap-2',
-  lg: 'min-h-12 px-5 text-base gap-2',
+  sm: 'min-h-9 gap-1.5 px-3 text-xs',
+  md: 'min-h-11 gap-2 px-4 text-sm',
+  lg: 'min-h-12 gap-2 px-5 text-base',
 }
 
 export function buttonClasses(
@@ -27,7 +36,7 @@ export function buttonClasses(
   className?: string,
 ): string {
   return cn(
-    'inline-flex cursor-pointer items-center justify-center rounded-lg font-medium transition-[background-color,transform,color] duration-150 select-none active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100',
+    'inline-flex cursor-pointer items-center justify-center rounded-lg font-medium tracking-[0.02em] transition-[background-color,box-shadow,transform,color] duration-150 select-none active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100',
     variants[variant],
     sizes[size],
     className,

@@ -52,7 +52,6 @@ describe('normalizeData', () => {
 
     expect(data).not.toBeNull()
     expect(data?.settings.targetHours).toBe(500)
-    expect(data?.settings.theme).toBe('system')
     expect(data?.settings.defaultBreakMins).toBe(0)
     expect(data?.entries).toHaveLength(1)
     expect(data?.entries[0]?.breakMins).toBe(0)

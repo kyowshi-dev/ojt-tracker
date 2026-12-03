@@ -5,33 +5,9 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Track your OJT duty hours, watch your progress, and never lose count of rendered hours." />
-    <meta name="theme-color" content="#0F766E" />
-    <script>
-      ;(function () {
-        var theme = 'light'
-        try {
-          var raw = localStorage.getItem('ojt-hours.data.v1')
-          var stored = raw ? JSON.parse(raw).settings.theme : 'system'
-          theme =
-            stored === 'system'
-              ? window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light'
-              : stored
-        } catch (error) {
-          theme = 'light'
-        }
-        document.documentElement.dataset.theme =
-          theme === 'dark' ? 'dark' : 'light'
-      })()
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <title>OJT Hours - Duty Log</title>
+    <meta name="theme-color" content="#f5f3ef" />
+    <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <title>OJT Hours · Duty Log</title>
   </head>
   <body>
     <div id="root"></div>

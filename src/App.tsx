@@ -7,7 +7,6 @@ import {
   useLocation,
 } from 'react-router-dom'
 import { Shell } from './components/Shell'
-import { ThemeSync } from './components/ThemeSync'
 import { Toaster } from './components/Toaster'
 import { Dashboard } from './pages/Dashboard'
 import { HistoryPage } from './pages/History'
@@ -25,7 +24,6 @@ function ScrollToTop() {
 export default function App() {
   return (
     <BrowserRouter>
-      <ThemeSync />
       <ScrollToTop />
       <Shell>
         <Routes>

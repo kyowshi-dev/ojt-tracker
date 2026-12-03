@@ -13,10 +13,14 @@ export function TimerChip() {
   return (
     <Link
       to="/log"
-      className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 font-mono text-xs font-semibold text-accent transition-colors hover:bg-accent/20"
+      className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-accent/30 bg-accent-soft px-3 text-xs font-semibold text-accent-ink transition-colors hover:bg-accent/10"
       aria-label={`Timer running, ${formatElapsed(now - timer.startedAt)}. Open log page.`}
     >
-      <Timer aria-hidden="true" className="size-4" />
+      <span className="relative flex size-2">
+        <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-50" />
+        <span className="relative inline-flex size-2 rounded-full bg-accent" />
+      </span>
+      <Timer aria-hidden="true" className="size-3.5" />
       <span className="tabular-nums">{formatElapsed(now - timer.startedAt)}</span>
     </Link>
   )

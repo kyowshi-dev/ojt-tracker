@@ -73,7 +73,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-fg/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
@@ -82,14 +82,14 @@ export function Modal({
         aria-modal="true"
         aria-labelledby="modal-title"
         aria-describedby={description ? 'modal-description' : undefined}
-        className="w-full max-w-md rounded-t-2xl border border-line bg-surface p-5 sm:rounded-xl"
+        className="w-full max-w-md rounded-t-2xl border border-line bg-surface p-6 shadow-card-lg sm:rounded-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="mb-3 flex items-start justify-between gap-4">
           <h2
             id="modal-title"
             className={cn(
-              'text-lg font-semibold',
+              'text-xl font-semibold',
               tone === 'danger' && 'text-danger',
             )}
           >
@@ -105,13 +105,13 @@ export function Modal({
           </button>
         </div>
         {description ? (
-          <p id="modal-description" className="text-sm text-subtle">
+          <p id="modal-description" className="text-sm leading-relaxed text-subtle">
             {description}
           </p>
         ) : null}
         {children}
         {footer ? (
-          <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             {footer}
           </div>
         ) : null}

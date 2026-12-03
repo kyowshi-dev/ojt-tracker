@@ -35,7 +35,8 @@ export function HistoryPage() {
     const normalized = query.trim().toLowerCase()
     const filtered = normalized
       ? entries.filter((entry) => {
-          const haystack = `${entry.note} ${entry.date} ${formatDateLong(entry.date)}`.toLowerCase()
+          const haystack =
+            `${entry.note} ${entry.date} ${formatDateLong(entry.date)}`.toLowerCase()
           return haystack.includes(normalized)
         })
       : entries
@@ -82,13 +83,13 @@ export function HistoryPage() {
       />
 
       {hasEntries ? (
-        <div className="relative mb-5">
+        <div className="relative mb-6">
           <label htmlFor="history-search" className="sr-only">
             Search entries
           </label>
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-subtle"
+            className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-subtle"
           />
           <input
             id="history-search"
@@ -96,7 +97,7 @@ export function HistoryPage() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search notes or dates"
-            className="field-input pl-9"
+            className="field-input pl-10"
           />
         </div>
       ) : null}
@@ -129,7 +130,7 @@ export function HistoryPage() {
           />
         </Card>
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-7">
           {query.trim() ? (
             <p className="text-xs text-subtle">
               {filteredCount} {filteredCount === 1 ? 'match' : 'matches'}
@@ -137,11 +138,11 @@ export function HistoryPage() {
           ) : null}
           {groups.map((group) => (
             <section key={group.month}>
-              <div className="mb-2 flex items-baseline justify-between gap-3 px-1">
-                <h2 className="text-sm font-semibold">
+              <div className="mb-2.5 flex items-baseline justify-between gap-3 px-1">
+                <h2 className="text-[1.05rem] font-semibold">
                   {formatMonth(group.month)}
                 </h2>
-                <p className="font-mono text-xs text-subtle tabular-nums">
+                <p className="text-xs text-subtle tabular-nums">
                   {group.entries.length}{' '}
                   {group.entries.length === 1 ? 'entry' : 'entries'} ·{' '}
                   <span className="font-semibold text-fg">

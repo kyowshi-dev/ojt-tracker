@@ -1,4 +1,4 @@
-import type { AppData, Entry, Settings, Theme, Timer } from '../types'
+import type { AppData, Entry, Settings, Timer } from '../types'
 import { isDateKey } from './date'
 import { isValidTime } from './hourMath'
 
@@ -12,7 +12,6 @@ export function defaultSettings(): Settings {
     periodStart: '',
     periodEnd: '',
     defaultBreakMins: 0,
-    theme: 'system',
   }
 }
 
@@ -31,10 +30,6 @@ function isObject(value: unknown): value is Record<string, unknown> {
 
 function toNumber(value: unknown, fallback: number): number {
   return typeof value === 'number' && Number.isFinite(value) ? value : fallback
-}
-
-function isTheme(value: unknown): value is Theme {
-  return value === 'light' || value === 'dark' || value === 'system'
 }
 
 function normalizeEntry(raw: unknown): Entry | null {
@@ -87,7 +82,6 @@ export function normalizeData(raw: unknown): AppData | null {
       : '',
     periodEnd: isDateKey(settingsRaw.periodEnd) ? settingsRaw.periodEnd : '',
     defaultBreakMins,
-    theme: isTheme(settingsRaw.theme) ? settingsRaw.theme : 'system',
   }
 
   const seen = new Set<string>()

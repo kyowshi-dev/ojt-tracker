@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   lastNDays,
+  monthCells,
   parseDateKey,
   startOfWeekMonday,
   toDateKey,
@@ -52,5 +53,20 @@ describe('date keys', () => {
       '2026-11-30',
       '2026-12-01',
     ])
+  })
+})
+
+describe('monthCells', () => {
+  it('starts a Sunday-first grid with leading blanks', () => {
+    const cells = monthCells(2026, 11)
+    expect(cells.slice(0, 4)).toEqual([null, null, '2026-12-01', '2026-12-02'])
+    expect(cells).toHaveLength(2 + 31)
+    expect(cells.at(-1)).toBe('2026-12-31')
+  })
+
+  it('handles months that start on Sunday', () => {
+    const cells = monthCells(2026, 1)
+    expect(cells[0]).toBe('2026-02-01')
+    expect(cells).toHaveLength(28)
   })
 })

@@ -86,8 +86,40 @@ export function weekdayNarrow(key: string): string {
   return new Intl.DateTimeFormat(undefined, { weekday: 'narrow' }).format(date)
 }
 
+function formatDateWithYear(key: string): string {
+  const date = parseDateKey(key)
+  if (!date) return key
+  return new Intl.DateTimeFormat(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(date)
+}
+
 export function formatPeriod(start: string, end: string): string {
   if (!start && !end) return ''
-  if (start && end) return `${formatDateShort(start)} - ${formatDateShort(end)}`
-  return formatDateShort(start || end)
+  if (start && end) {
+    return `${formatDateWithYear(start)} - ${formatDateWithYear(end)}`
+  }
+  const label = formatDateWithYear(start || end)
+  return start ? `From ${label}` : `Until ${label}`
+}
+
+/** Adds calendar months, always returning the first day of the result. */
+export function addMonths(date: Date, months: number): Date {
+  return new Date(date.getFullYear(), date.getMonth() + months, 1)
+}
+
+/**
+ * Leading blanks for the first day of a Sunday-first month grid, followed by
+ * that month's date keys in order.
+ */
+export function monthCells(year: number, monthIndex: number): Array<string | null> {
+  const offset = new Date(year, monthIndex, 1).getDay()
+  const days = new Date(year, monthIndex + 1, 0).getDate()
+  const cells: Array<string | null> = Array.from({ length: offset }, () => null)
+  for (let day = 1; day <= days; day += 1) {
+    cells.push(toDateKey(new Date(year, monthIndex, day)))
+  }
+  return cells
 }

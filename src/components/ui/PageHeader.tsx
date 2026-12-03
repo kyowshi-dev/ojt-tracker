@@ -8,13 +8,13 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, subtitle, action }: PageHeaderProps) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-7">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-          {title}
-        </h1>
+        <h1 className="page-title">{title}</h1>
         {subtitle ? (
-          <p className="mt-1 text-sm text-subtle sm:text-base">{subtitle}</p>
+          <p className="mt-1.5 text-sm text-subtle sm:text-[0.95rem]">
+            {subtitle}
+          </p>
         ) : null}
       </div>
       {action}

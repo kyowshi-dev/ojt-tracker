@@ -1,5 +1,3 @@
-export type Theme = 'light' | 'dark' | 'system'
-
 export interface Entry {
   id: string
   /** Local calendar date, YYYY-MM-DD. */
@@ -22,7 +20,6 @@ export interface Settings {
   /** YYYY-MM-DD or empty when not set. */
   periodEnd: string
   defaultBreakMins: number
-  theme: Theme
 }
 
 export interface Timer {

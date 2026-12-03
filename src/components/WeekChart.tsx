@@ -23,8 +23,14 @@ export function WeekChart({ data }: { data: DayBucket[] }) {
     .join(', ')
 
   return (
-    <div role="img" aria-label={`Hours logged in the last seven days. ${summary}`}>
-      <div className="flex h-36 items-stretch gap-1.5 sm:h-40 sm:gap-2" aria-hidden="true">
+    <div
+      role="img"
+      aria-label={`Hours logged in the last seven days. ${summary}`}
+    >
+      <div
+        className="flex h-36 items-stretch gap-1.5 sm:h-40 sm:gap-2"
+        aria-hidden="true"
+      >
         {data.map((day) => {
           const ratio = day.minutes / max
           return (
@@ -33,24 +39,27 @@ export function WeekChart({ data }: { data: DayBucket[] }) {
               className="flex min-w-0 flex-1 flex-col items-center gap-1.5"
               title={`${formatDateLong(day.key)}: ${formatDuration(day.minutes)}`}
             >
-              <span className="h-4 font-mono text-[11px] leading-4 text-subtle tabular-nums">
+              <span className="h-4 text-[11px] leading-4 font-medium text-subtle tabular-nums">
                 {compact(day.minutes)}
               </span>
-              <div className="flex w-full flex-1 items-end overflow-hidden rounded-md bg-track/50">
+              <div className="flex w-full flex-1 items-end overflow-hidden rounded-md bg-track">
                 <div
                   className={cn(
                     'w-full rounded-md transition-[height] duration-500 ease-out',
-                    day.isToday ? 'bg-accent' : 'bg-primary',
+                    day.isToday ? 'bg-primary' : 'bg-primary/65',
                   )}
                   style={{
-                    height: day.minutes > 0 ? `${Math.max(4, ratio * 100)}%` : '0%',
+                    height:
+                      day.minutes > 0
+                        ? `${Math.max(4, ratio * 100)}%`
+                        : '0%',
                   }}
                 />
               </div>
               <span
                 className={cn(
                   'text-xs font-medium',
-                  day.isToday ? 'text-accent' : 'text-subtle',
+                  day.isToday ? 'text-primary-hover' : 'text-subtle',
                 )}
               >
                 {day.label}

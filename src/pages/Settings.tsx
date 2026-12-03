@@ -2,9 +2,6 @@ import {
   DatabaseBackup,
   Download,
   FileSpreadsheet,
-  Monitor,
-  Moon,
-  Sun,
   Trash2,
   Upload,
 } from 'lucide-react'
@@ -14,30 +11,19 @@ import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { PageHeader } from '../components/ui/PageHeader'
-import { cn } from '../lib/cn'
 import { entriesToCsv } from '../lib/csv'
 import { downloadCsv, downloadJson } from '../lib/download'
 import { formatDuration, totalMinutes } from '../lib/hourMath'
 import { parseImport } from '../lib/storage'
 import { snapshot, useStore } from '../store/useStore'
 import { useToast } from '../store/useToast'
-import type { AppData, Theme } from '../types'
+import type { AppData } from '../types'
 
 interface ProfileErrors {
   targetHours?: string
   defaultBreakMins?: string
   periodEnd?: string
 }
-
-const themeOptions: Array<{
-  value: Theme
-  label: string
-  icon: typeof Sun
-}> = [
-  { value: 'light', label: 'Light', icon: Sun },
-  { value: 'dark', label: 'Dark', icon: Moon },
-  { value: 'system', label: 'System', icon: Monitor },
-]
 
 export function SettingsPage() {
   const settings = useStore((state) => state.settings)
@@ -120,21 +106,21 @@ export function SettingsPage() {
   const total = totalMinutes(entries)
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-[720px]">
       <PageHeader
         title="Settings"
-        subtitle="Your OJT details, appearance, and data."
+        subtitle="Your OJT details and the data saved in this browser."
       />
 
       <div className="space-y-4">
-        <Card className="p-5 sm:p-6">
-          <h2 className="text-base font-semibold">OJT details</h2>
-          <p className="mt-0.5 text-sm text-subtle">
+        <Card className="fade-up p-6 sm:p-8">
+          <h2 className="text-lg font-semibold">OJT details</h2>
+          <p className="mt-1 text-sm text-subtle">
             Used on the dashboard to measure your progress.
           </p>
 
           <form
-            className="mt-5 space-y-4"
+            className="mt-6 space-y-4"
             onSubmit={(event) => {
               event.preventDefault()
               onSaveProfile()
@@ -143,8 +129,7 @@ export function SettingsPage() {
           >
             <div>
               <label htmlFor="settings-name" className="field-label">
-                Your name{' '}
-                <span className="font-normal text-subtle">(optional)</span>
+                Your name <span className="font-normal">(optional)</span>
               </label>
               <input
                 id="settings-name"
@@ -176,10 +161,7 @@ export function SettingsPage() {
                       targetHours: undefined,
                     }))
                   }}
-                  className={cn(
-                    'field-input font-mono tabular-nums',
-                    errors.targetHours && 'border-danger',
-                  )}
+                  className="field-input tabular-nums"
                   aria-invalid={Boolean(errors.targetHours)}
                   aria-describedby={
                     errors.targetHours ? 'error-target' : undefined
@@ -193,7 +175,7 @@ export function SettingsPage() {
               </div>
               <div>
                 <label htmlFor="settings-break" className="field-label">
-                  Default break (minutes)
+                  Break (min)
                 </label>
                 <input
                   id="settings-break"
@@ -209,10 +191,7 @@ export function SettingsPage() {
                       defaultBreakMins: undefined,
                     }))
                   }}
-                  className={cn(
-                    'field-input font-mono tabular-nums',
-                    errors.defaultBreakMins && 'border-danger',
-                  )}
+                  className="field-input tabular-nums"
                   aria-invalid={Boolean(errors.defaultBreakMins)}
                   aria-describedby={
                     errors.defaultBreakMins ? 'error-break' : undefined
@@ -226,7 +205,7 @@ export function SettingsPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3 max-[379px]:grid-cols-1">
               <div>
                 <label htmlFor="settings-start" className="field-label">
                   OJT start date
@@ -254,10 +233,7 @@ export function SettingsPage() {
                       periodEnd: undefined,
                     }))
                   }}
-                  className={cn(
-                    'field-input',
-                    errors.periodEnd && 'border-danger',
-                  )}
+                  className="field-input"
                   aria-invalid={Boolean(errors.periodEnd)}
                   aria-describedby={
                     errors.periodEnd ? 'error-period-end' : undefined
@@ -279,48 +255,14 @@ export function SettingsPage() {
           </form>
         </Card>
 
-        <Card className="p-5 sm:p-6">
-          <h2 className="text-base font-semibold">Appearance</h2>
-          <p className="mt-0.5 text-sm text-subtle">
-            Pick what is easiest on your eyes.
-          </p>
-          <div
-            className="mt-4 grid grid-cols-3 gap-2"
-            role="group"
-            aria-label="Theme"
-          >
-            {themeOptions.map((option) => {
-              const Icon = option.icon
-              const active = settings.theme === option.value
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => updateSettings({ theme: option.value })}
-                  className={cn(
-                    'flex min-h-14 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border text-xs font-medium transition-colors sm:flex-row sm:text-sm',
-                    active
-                      ? 'border-primary bg-primary/10 text-primary'
-                      : 'border-line-strong bg-surface text-subtle hover:bg-surface-2 hover:text-fg',
-                  )}
-                >
-                  <Icon aria-hidden="true" className="size-4" />
-                  {option.label}
-                </button>
-              )
-            })}
-          </div>
-        </Card>
-
-        <Card className="p-5 sm:p-6">
-          <h2 className="text-base font-semibold">Your data</h2>
-          <p className="mt-0.5 text-sm text-subtle">
+        <Card className="fade-up fade-up-delay-1 p-6 sm:p-8">
+          <h2 className="text-lg font-semibold">Your data</h2>
+          <p className="mt-1 text-sm text-subtle">
             {entries.length} {entries.length === 1 ? 'entry' : 'entries'} ·{' '}
             {formatDuration(total)} logged
           </p>
 
-          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             <Button
               variant="secondary"
               disabled={entries.length === 0}
@@ -359,8 +301,8 @@ export function SettingsPage() {
             />
           </div>
 
-          <div className="mt-5 rounded-lg bg-surface-2 p-3.5">
-            <p className="flex gap-2 text-xs leading-relaxed text-subtle">
+          <div className="mt-5 rounded-xl border border-line bg-surface-2 p-4">
+            <p className="flex gap-2.5 text-xs leading-relaxed text-subtle">
               <DatabaseBackup
                 aria-hidden="true"
                 className="mt-0.5 size-4 shrink-0"
@@ -370,10 +312,9 @@ export function SettingsPage() {
             </p>
           </div>
 
-          <div className="mt-5 border-t border-line pt-4">
+          <div className="mt-5 border-t border-line pt-5">
             <Button
-              variant="ghost"
-              className="text-danger hover:bg-danger/10 hover:text-danger"
+              variant="dangerSoft"
               disabled={entries.length === 0 && !timer}
               onClick={() => setConfirmClear(true)}
             >

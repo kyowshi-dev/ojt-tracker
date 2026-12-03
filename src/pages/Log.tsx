@@ -26,7 +26,6 @@ import {
 } from '../lib/hourMath'
 import { useStore } from '../store/useStore'
 import { useToast } from '../store/useToast'
-import { cn } from '../lib/cn'
 import type { Entry } from '../types'
 
 interface FormState {
@@ -82,18 +81,16 @@ function TimerPanel() {
     }).format(new Date(timer.startedAt))
 
     return (
-      <Card className="mb-4 border-accent/40 bg-accent/5 p-5">
+      <section className="mb-4 rounded-2xl border border-accent/30 bg-accent-soft p-5 shadow-card sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="relative grid size-11 place-items-center rounded-lg bg-accent text-on-accent">
+            <span className="relative grid size-11 place-items-center rounded-full bg-accent text-on-accent">
               <Timer aria-hidden="true" className="size-5" />
-              <span className="absolute -top-1 -right-1 size-2.5 rounded-full bg-success ring-2 ring-surface" />
+              <span className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-success ring-2 ring-accent-soft" />
             </span>
             <div>
-              <p className="text-xs font-semibold tracking-wide text-subtle uppercase">
-                Live timer
-              </p>
-              <p className="font-mono text-2xl font-bold tabular-nums">
+              <p className="micro-label text-accent-ink">Live timer</p>
+              <p className="text-[1.75rem] leading-tight font-semibold tabular-nums sm:text-3xl">
                 {formatElapsed(elapsedMs)}
               </p>
             </div>
@@ -118,9 +115,8 @@ function TimerPanel() {
               Stop &amp; save
             </Button>
             <Button
-              variant="ghost"
+              variant="secondary"
               onClick={() => setConfirmDiscard(true)}
-              className="border-line"
             >
               Discard
             </Button>
@@ -146,14 +142,14 @@ function TimerPanel() {
           }}
           onClose={() => setConfirmDiscard(false)}
         />
-      </Card>
+      </section>
     )
   }
 
   return (
-    <Card className="mb-4 p-5">
+    <section className="mb-4 rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-6">
       <div className="flex items-center gap-3">
-        <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-surface-2 text-primary">
+        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
           <Timer aria-hidden="true" className="size-5" />
         </span>
         <div>
@@ -180,20 +176,26 @@ function TimerPanel() {
           type="text"
           value={note}
           onChange={(event) => setNote(event.target.value)}
-          placeholder="What are you working on? (optional)"
+          placeholder="What are you working on?"
           maxLength={200}
           className="field-input flex-1"
         />
-        <Button type="submit" variant="accent" className="shrink-0">
+        <Button type="submit" variant="primary" className="shrink-0">
           <Play aria-hidden="true" className="size-4 fill-current" />
           Start timer
         </Button>
       </form>
-    </Card>
+    </section>
   )
 }
 
-function LogForm({ editing }: { editing: Entry | null }) {
+function LogForm({
+  editing,
+  initialDate,
+}: {
+  editing: Entry | null
+  initialDate: string
+}) {
   const settings = useStore((state) => state.settings)
   const addEntry = useStore((state) => state.addEntry)
   const updateEntry = useStore((state) => state.updateEntry)
@@ -210,7 +212,7 @@ function LogForm({ editing }: { editing: Entry | null }) {
           note: editing.note,
         }
       : {
-          date: todayKey(),
+          date: initialDate,
           startTime: '',
           endTime: '',
           breakMins: settings.defaultBreakMins
@@ -314,19 +316,19 @@ function LogForm({ editing }: { editing: Entry | null }) {
     ) : null
 
   return (
-    <Card className="p-5 sm:p-6">
-      <div className="mb-5 flex items-start justify-between gap-3">
+    <Card className="p-6 sm:p-8">
+      <div className="mb-6 flex items-start justify-between gap-4">
         <div>
-          <h2 className="text-base font-semibold">
+          <h2 className="text-lg font-semibold">
             {editing ? 'Edit entry' : 'New entry'}
           </h2>
-          <p className="mt-0.5 text-sm text-subtle">
+          <p className="mt-1 text-sm text-subtle">
             {editing
               ? 'Update the details, then save changes.'
               : 'Log a shift in seconds. Times use your local clock.'}
           </p>
         </div>
-        <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
           {editing ? (
             <Pencil aria-hidden="true" className="size-5" />
           ) : (
@@ -336,14 +338,13 @@ function LogForm({ editing }: { editing: Entry | null }) {
       </div>
 
       {!editing ? (
-        <div className="mb-5">
+        <div className="mb-6">
           <p className="field-label">Quick presets</p>
           <div className="flex flex-wrap gap-2">
             {presets.map((preset) => (
-              <Button
+              <button
                 key={preset.label}
-                variant="secondary"
-                size="md"
+                type="button"
                 aria-label={`${preset.label}: ${preset.description}`}
                 title={preset.description}
                 onClick={() => {
@@ -355,9 +356,10 @@ function LogForm({ editing }: { editing: Entry | null }) {
                   }))
                   setErrors({})
                 }}
+                className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-line-strong bg-surface px-4 text-xs font-medium text-subtle transition-colors hover:border-primary hover:bg-primary-soft hover:text-primary-hover"
               >
                 {preset.label}
-              </Button>
+              </button>
             ))}
           </div>
         </div>
@@ -373,7 +375,7 @@ function LogForm({ editing }: { editing: Entry | null }) {
             type="date"
             value={form.date}
             onChange={(event) => setField('date', event.target.value)}
-            className={cn('field-input', errors.date && 'border-danger')}
+            className="field-input"
             aria-invalid={Boolean(errors.date)}
             aria-describedby={errors.date ? 'error-date' : undefined}
             required
@@ -391,10 +393,7 @@ function LogForm({ editing }: { editing: Entry | null }) {
               type="time"
               value={form.startTime}
               onChange={(event) => setField('startTime', event.target.value)}
-              className={cn(
-                'field-input font-mono tabular-nums',
-                errors.startTime && 'border-danger',
-              )}
+              className="field-input tabular-nums"
               aria-invalid={Boolean(errors.startTime)}
               aria-describedby={
                 errors.startTime ? 'error-startTime' : undefined
@@ -412,10 +411,7 @@ function LogForm({ editing }: { editing: Entry | null }) {
               type="time"
               value={form.endTime}
               onChange={(event) => setField('endTime', event.target.value)}
-              className={cn(
-                'field-input font-mono tabular-nums',
-                errors.endTime && 'border-danger',
-              )}
+              className="field-input tabular-nums"
               aria-invalid={Boolean(errors.endTime)}
               aria-describedby={errors.endTime ? 'error-endTime' : undefined}
               required
@@ -438,10 +434,7 @@ function LogForm({ editing }: { editing: Entry | null }) {
               value={form.breakMins}
               onChange={(event) => setField('breakMins', event.target.value)}
               placeholder="0"
-              className={cn(
-                'field-input font-mono tabular-nums',
-                errors.breakMins && 'border-danger',
-              )}
+              className="field-input tabular-nums"
               aria-invalid={Boolean(errors.breakMins)}
               aria-describedby={
                 errors.breakMins ? 'error-breakMins' : undefined
@@ -450,9 +443,9 @@ function LogForm({ editing }: { editing: Entry | null }) {
             {fieldError('breakMins')}
           </div>
           <div className="flex items-end">
-            <div className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg bg-surface-2 px-3">
-              <span className="text-sm text-subtle">Shift length</span>
-              <span className="font-mono text-sm font-semibold tabular-nums">
+            <div className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-line bg-surface-2 px-3.5">
+              <span className="text-xs text-subtle">Shift length</span>
+              <span className="text-sm font-semibold tabular-nums">
                 {previewMinutes === null || previewMinutes <= 0
                   ? '-'
                   : formatDuration(previewMinutes)}
@@ -463,38 +456,17 @@ function LogForm({ editing }: { editing: Entry | null }) {
 
         <div>
           <label htmlFor="note" className="field-label">
-            Note <span className="font-normal text-subtle">(optional)</span>
+            Note <span className="font-normal">(optional)</span>
           </label>
           <textarea
             id="note"
             value={form.note}
             onChange={(event) => setField('note', event.target.value)}
-            rows={2}
+            rows={3}
             maxLength={500}
             placeholder="Tasks, site, supervisor..."
             className="field-input resize-y"
           />
-        </div>
-
-        <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end">
-          {editing ? (
-            <Link
-              to="/history"
-              className={buttonClasses('secondary', 'md')}
-            >
-              Cancel
-            </Link>
-          ) : null}
-          <Button type="submit" size="lg">
-            {editing ? (
-              'Save changes'
-            ) : (
-              <>
-                <Plus aria-hidden="true" className="size-4" />
-                Save entry
-              </>
-            )}
-          </Button>
         </div>
 
         {previewMinutes !== null && previewMinutes > 0 ? (
@@ -505,6 +477,27 @@ function LogForm({ editing }: { editing: Entry | null }) {
               : 'No break subtracted'}
           </p>
         ) : null}
+
+        <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end">
+          {editing ? (
+            <Link
+              to="/history"
+              className={buttonClasses('secondary', 'md', 'max-sm:w-full')}
+            >
+              Cancel
+            </Link>
+          ) : null}
+          <Button type="submit" size="lg" className="max-sm:w-full">
+            {editing ? (
+              'Save changes'
+            ) : (
+              <>
+                <Plus aria-hidden="true" className="size-4" />
+                Save entry
+              </>
+            )}
+          </Button>
+        </div>
       </form>
     </Card>
   )
@@ -517,11 +510,14 @@ export function LogPage() {
   const editing = editId
     ? (entries.find((entry) => entry.id === editId) ?? null)
     : null
+  const dateParam = params.get('date')
+  const initialDate =
+    dateParam && isDateKey(dateParam) ? dateParam : todayKey()
 
   return (
-    <div className="mx-auto max-w-xl">
+    <div className="mx-auto max-w-[680px]">
       <PageHeader
-        title={editing ? 'Edit entry' : 'Log hours'}
+        title={editing ? 'Edit Entry' : 'Log Hours'}
         subtitle={
           editing
             ? 'Fix a time, break, or note.'
@@ -545,7 +541,11 @@ export function LogPage() {
           </Link>
         </Card>
       ) : (
-        <LogForm key={editing?.id ?? 'new'} editing={editing} />
+        <LogForm
+          key={editing?.id ?? `new-${initialDate}`}
+          editing={editing}
+          initialDate={initialDate}
+        />
       )}
     </div>
   )
