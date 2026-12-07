@@ -49,6 +49,42 @@ describe('entry actions', () => {
   })
 })
 
+describe('batch entry actions', () => {
+  it('adds many entries in one update with distinct ids', () => {
+    const created = useStore.getState().addEntries([
+      {
+        date: '2026-12-01',
+        startTime: '08:00',
+        endTime: '17:00',
+        breakMins: 60,
+        note: '  Day one  ',
+      },
+      {
+        date: '2026-12-02',
+        startTime: '08:00',
+        endTime: '17:00',
+        breakMins: 60.6,
+        note: 'Day two',
+      },
+    ])
+
+    expect(created).toHaveLength(2)
+    expect(created[0]?.note).toBe('Day one')
+    expect(created[1]?.breakMins).toBe(61)
+    expect(created[0]?.id).not.toBe(created[1]?.id)
+    expect(created[0]?.createdAt).toBe(created[1]?.createdAt)
+    expect(useStore.getState().entries).toHaveLength(2)
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')).toMatchObject({
+      entries: [{ id: created[0]?.id }, { id: created[1]?.id }],
+    })
+  })
+
+  it('is a no-op for an empty list', () => {
+    expect(useStore.getState().addEntries([])).toEqual([])
+    expect(useStore.getState().entries).toHaveLength(0)
+  })
+})
+
 describe('timer actions', () => {
   it('starts and saves a timer as an entry', () => {
     vi.useFakeTimers()

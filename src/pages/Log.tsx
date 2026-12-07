@@ -15,6 +15,7 @@ import { buttonClasses } from '../lib/buttonStyles'
 import { Card } from '../components/ui/Card'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { PageHeader } from '../components/ui/PageHeader'
+import { BatchLogPanel } from '../components/BatchLogPanel'
 import { useNow } from '../hooks/useNow'
 import { formatDateShort, isDateKey, todayKey } from '../lib/date'
 import {
@@ -24,6 +25,7 @@ import {
   isValidTime,
   timeToMinutes,
 } from '../lib/hourMath'
+import { entryPresets } from '../lib/presets'
 import { useStore } from '../store/useStore'
 import { useToast } from '../store/useToast'
 import type { Entry } from '../types'
@@ -37,30 +39,6 @@ interface FormState {
 }
 
 type FormErrors = Partial<Record<keyof FormState, string>>
-
-const presets = [
-  {
-    label: 'Full day',
-    description: '8:00 AM - 5:00 PM, 1 hour break',
-    startTime: '08:00',
-    endTime: '17:00',
-    breakMins: '60',
-  },
-  {
-    label: 'Morning',
-    description: '8:00 AM - 12:00 PM',
-    startTime: '08:00',
-    endTime: '12:00',
-    breakMins: '0',
-  },
-  {
-    label: 'Afternoon',
-    description: '1:00 PM - 5:00 PM',
-    startTime: '13:00',
-    endTime: '17:00',
-    breakMins: '0',
-  },
-]
 
 function TimerPanel() {
   const timer = useStore((state) => state.timer)
@@ -341,7 +319,7 @@ function LogForm({
         <div className="mb-6">
           <p className="field-label">Quick presets</p>
           <div className="flex flex-wrap gap-2">
-            {presets.map((preset) => (
+            {entryPresets.map((preset) => (
               <button
                 key={preset.label}
                 type="button"
@@ -547,6 +525,8 @@ export function LogPage() {
           initialDate={initialDate}
         />
       )}
+
+      {!editId ? <BatchLogPanel /> : null}
     </div>
   )
 }

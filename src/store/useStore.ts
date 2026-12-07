@@ -13,6 +13,7 @@ interface StoreState {
   entries: Entry[]
   timer: Timer | null
   addEntry: (input: EntryInput) => Entry
+  addEntries: (inputs: EntryInput[]) => Entry[]
   updateEntry: (id: string, input: EntryInput) => void
   deleteEntry: (id: string) => void
   startTimer: (note: string) => void
@@ -51,17 +52,24 @@ export const useStore = create<StoreState>()((set, get) => ({
   timer: initial.timer,
 
   addEntry: (input) => {
+    const [entry] = get().addEntries([input])
+    return entry
+  },
+
+  addEntries: (inputs) => {
     const now = Date.now()
-    const entry: Entry = {
+    const created = inputs.map<Entry>((input) => ({
       ...input,
       breakMins: Math.max(0, Math.round(input.breakMins)),
       note: input.note.trim(),
       id: newId(),
       createdAt: now,
       updatedAt: now,
+    }))
+    if (created.length > 0) {
+      set((state) => ({ entries: [...state.entries, ...created] }))
     }
-    set((state) => ({ entries: [...state.entries, entry] }))
-    return entry
+    return created
   },
 
   updateEntry: (id, input) => {
